@@ -57,7 +57,7 @@ export const YieldBadge: React.FC<YieldBadgeProps> = ({ yields, game = 'civ5', c
           return (
             <span
               key={item.key}
-              className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-xs border text-[10px] font-mono tabular-nums ${item.color}`}
+              className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md border text-[10px] font-mono tabular-nums ${item.color}`}
               title={`+${item.value} ${item.label}`}
             >
               {iconUrl ? (
@@ -79,7 +79,7 @@ export const YieldBadge: React.FC<YieldBadgeProps> = ({ yields, game = 'civ5', c
         })}
         {yields.greatPersonPoints && (
           <span
-            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-xs border border-[var(--ks-rule-strong)] bg-[var(--ks-lacquer-deep)] text-[10px] font-mono text-[var(--ks-kinpaku)]"
+            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md border border-[var(--ks-rule-strong)] bg-[var(--ks-lacquer-deep)] text-[10px] font-mono text-[var(--ks-kinpaku)]"
             title={`${specialPointsLabel}: ${yields.greatPersonPoints}`}
           >
             {specialPointsIcon ? (
@@ -109,7 +109,7 @@ export const YieldBadge: React.FC<YieldBadgeProps> = ({ yields, game = 'civ5', c
         return (
           <div
             key={item.key}
-            className={`flex items-center justify-between p-2 rounded-xs border ${item.color}`}
+            className={`flex items-center justify-between p-2 rounded-lg border ${item.color}`}
           >
             <div className="flex items-center gap-2 min-w-0">
               {iconUrl ? (
@@ -132,7 +132,7 @@ export const YieldBadge: React.FC<YieldBadgeProps> = ({ yields, game = 'civ5', c
         );
       })}
       {yields.greatPersonPoints && (
-        <div className="col-span-2 sm:col-span-3 flex items-center justify-between p-2 rounded-xs border border-[var(--ks-rule-strong)] bg-[var(--ks-lacquer-deep)] text-[var(--ks-kinpaku)]">
+        <div className="col-span-2 sm:col-span-3 flex items-center justify-between p-2 rounded-lg border border-[var(--ks-rule-strong)] bg-[var(--ks-lacquer-deep)] text-[var(--ks-kinpaku)]">
           <div className="flex items-center gap-2">
             {specialPointsIcon ? (
               <img

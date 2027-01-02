@@ -144,7 +144,7 @@ export const TopHUD: React.FC<TopHUDProps> = ({
             onClick={() => {
               setIsFilterMenuOpen(!isFilterMenuOpen);
             }}
-            className={`flex items-center gap-2 px-3 py-1.5 rounded-xs text-xs font-medium transition-colors whitespace-nowrap border ${
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap border ${
               isFilterMenuOpen
                 ? 'bg-[var(--ks-graphite-pill)] text-[var(--ks-champagne)] border-[var(--ks-rule-strong)] shadow-xs'
                 : 'text-[var(--ks-text-warm)] hover:text-[var(--ks-champagne)] bg-[var(--ks-graphite)] hover:bg-[var(--ks-graphite-2)] border-[var(--ks-rule)]'
@@ -161,7 +161,7 @@ export const TopHUD: React.FC<TopHUDProps> = ({
           </button>
 
           {isFilterMenuOpen && (
-            <div className="absolute left-0 mt-1.5 w-68 rounded-xs bg-[var(--ks-raised-lacquer)] border border-[var(--ks-rule-strong)] shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-100 space-y-2.5">
+            <div className="absolute left-0 mt-1.5 w-68 rounded-xl bg-[var(--ks-raised-lacquer)] border border-[var(--ks-rule-strong)] shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-100 space-y-2.5">
               {/* Section A: Game Edition (All 7 Civilization Games) */}
               <div>
                 <div className="px-2 py-1 text-[9px] font-mono-eyebrow text-[var(--ks-text-muted)] uppercase tracking-wider">
@@ -173,7 +173,7 @@ export const TopHUD: React.FC<TopHUDProps> = ({
                       onSelectGameFilter('all');
                       setIsFilterMenuOpen(false);
                     }}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-xs text-xs transition-colors flex items-center justify-between ${
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition-colors flex items-center justify-between ${
                       gameFilter === 'all'
                         ? 'bg-[var(--ks-graphite)] text-[var(--ks-champagne)] font-medium border-l-2 border-[var(--ks-kinpaku)]'
                         : 'text-[var(--ks-text-warm)] hover:bg-[var(--ks-graphite)] hover:text-[var(--ks-champagne)]'
@@ -202,7 +202,7 @@ export const TopHUD: React.FC<TopHUDProps> = ({
                           onSelectGameFilter(g);
                           setIsFilterMenuOpen(false);
                         }}
-                        className={`w-full text-left px-2.5 py-1.5 rounded-xs text-xs transition-colors flex items-center justify-between ${
+                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition-colors flex items-center justify-between ${
                           isSelected
                             ? 'bg-[var(--ks-graphite)] text-[var(--ks-champagne)] font-medium border-l-2 border-[var(--ks-kinpaku)]'
                             : 'text-[var(--ks-text-warm)] hover:bg-[var(--ks-graphite)] hover:text-[var(--ks-champagne)]'
@@ -236,14 +236,14 @@ export const TopHUD: React.FC<TopHUDProps> = ({
                 <div className="space-y-1 mt-1">
                   <button
                     onClick={onToggleWorldWonders}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-xs text-xs transition-colors flex items-center justify-between border ${
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition-colors flex items-center justify-between border ${
                       showWorldWonders
                         ? 'bg-[var(--ks-graphite-pill)] text-[var(--ks-kinpaku)] border-[var(--ks-rule-strong)] font-medium'
                         : 'text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)] border-transparent hover:bg-[var(--ks-graphite)]'
                     }`}
                   >
                     <div className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-xs bg-[var(--ks-kinpaku)] shrink-0 shadow-xs" />
+                      <span className="w-2 h-2 rounded-full bg-[var(--ks-kinpaku)] shrink-0 shadow-xs" />
                       <span>World Wonders</span>
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -256,14 +256,14 @@ export const TopHUD: React.FC<TopHUDProps> = ({
 
                   <button
                     onClick={onToggleNaturalWonders}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-xs text-xs transition-colors flex items-center justify-between border ${
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition-colors flex items-center justify-between border ${
                       showNaturalWonders
                         ? 'bg-[var(--ks-graphite-pill)] text-[var(--ks-patina)] border-[var(--ks-rule-patina)] font-medium'
                         : 'text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)] border-transparent hover:bg-[var(--ks-graphite)]'
                     }`}
                   >
                     <div className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-xs bg-[var(--ks-patina)] shrink-0 shadow-xs" />
+                      <span className="w-2 h-2 rounded-full bg-[var(--ks-patina)] shrink-0 shadow-xs" />
                       <span>Natural Wonders</span>
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -285,7 +285,7 @@ export const TopHUD: React.FC<TopHUDProps> = ({
         {/* Toggle Panels (Hide Panels / Show Panels) */}
         <button
           onClick={onToggleZenMode}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xs text-xs font-medium transition-colors border cursor-pointer ${
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border cursor-pointer ${
             isZenMode
               ? 'bg-[var(--ks-graphite-pill)] text-[var(--ks-patina)] border-[var(--ks-rule-patina)]'
               : 'text-[var(--ks-text-warm)] hover:text-[var(--ks-champagne)] border-[var(--ks-rule)] hover:bg-[var(--ks-graphite)] bg-transparent'

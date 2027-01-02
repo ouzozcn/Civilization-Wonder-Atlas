@@ -52,7 +52,7 @@ export const CompletionArtModal: React.FC<CompletionArtModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-4xl max-h-[92vh] bg-[var(--ks-raised-lacquer)] rounded-xs shadow-2xl border border-[var(--ks-rule-strong)] flex flex-col overflow-hidden animate-in zoom-in-95 duration-200"
+        className="relative w-full max-w-4xl max-h-[92vh] bg-[var(--ks-raised-lacquer)] rounded-2xl shadow-2xl border border-[var(--ks-rule-strong)] flex flex-col overflow-hidden animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Top Bar */}
@@ -69,7 +69,7 @@ export const CompletionArtModal: React.FC<CompletionArtModalProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <span
-                  className={`font-mono text-[9px] uppercase tracking-[0.16em] font-bold px-2 py-0.5 rounded-xs border ${
+                  className={`font-mono text-[9px] uppercase tracking-[0.16em] font-bold px-2 py-0.5 rounded-md border ${
                     isWorld
                       ? 'bg-amber-100 text-amber-950 border-amber-300 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-500/40'
                       : 'bg-emerald-100 text-emerald-950 border-emerald-300 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-500/40'
@@ -95,21 +95,21 @@ export const CompletionArtModal: React.FC<CompletionArtModalProps> = ({
           <div className="flex items-center gap-1.5">
             <button
               onClick={onPrev}
-              className="p-1.5 rounded-xs text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)] hover:bg-[var(--ks-graphite)] transition-colors"
+              className="p-1.5 rounded-lg text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)] hover:bg-[var(--ks-graphite)] transition-colors"
               title="Previous Wonder (←)"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               onClick={onNext}
-              className="p-1.5 rounded-xs text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)] hover:bg-[var(--ks-graphite)] transition-colors"
+              className="p-1.5 rounded-lg text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)] hover:bg-[var(--ks-graphite)] transition-colors"
               title="Next Wonder (→)"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
             <button
               onClick={onClose}
-              className="p-1.5 rounded-xs text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)] hover:bg-[var(--ks-graphite)] transition-colors ml-1"
+              className="p-1.5 rounded-lg text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)] hover:bg-[var(--ks-graphite)] transition-colors ml-1"
               title="Close modal (Esc)"
             >
               <X className="w-4 h-4" />
@@ -120,7 +120,7 @@ export const CompletionArtModal: React.FC<CompletionArtModalProps> = ({
         {/* Modal Body */}
         <div className="flex-1 overflow-y-auto clean-scrollbar p-5 space-y-4">
           {/* Main Completion Artwork Painting */}
-          <div className="relative w-full rounded-xs overflow-hidden bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] aspect-[16/9] sm:aspect-[2/1] group flex items-center justify-center">
+          <div className="relative w-full rounded-xl overflow-hidden bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] aspect-[16/9] sm:aspect-[2/1] group flex items-center justify-center">
             {!imgError && artworkSrc ? (
               <img
                 src={artworkSrc}
@@ -140,10 +140,10 @@ export const CompletionArtModal: React.FC<CompletionArtModalProps> = ({
             )}
 
             <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs text-[var(--ks-champagne)]">
-              <span className="font-mono text-[10px] bg-[var(--ks-lacquer-deep)]/90 px-2.5 py-1 rounded-xs border border-[var(--ks-rule)]">
+              <span className="font-mono text-[10px] bg-[var(--ks-lacquer-deep)]/90 px-2.5 py-1 rounded-lg border border-[var(--ks-rule)]">
                 {wonder.yearApprox}
               </span>
-              <span className="flex items-center gap-1.5 font-mono text-[10px] bg-[var(--ks-lacquer-deep)]/90 px-2.5 py-1 rounded-xs border border-[var(--ks-rule)]">
+              <span className="flex items-center gap-1.5 font-mono text-[10px] bg-[var(--ks-lacquer-deep)]/90 px-2.5 py-1 rounded-lg border border-[var(--ks-rule)]">
                 <span className="text-xs leading-none" title={wonder.location.modernCountry}>
                   {getCountryFlag(wonder.location.modernCountry)}
                 </span>
@@ -168,7 +168,7 @@ export const CompletionArtModal: React.FC<CompletionArtModalProps> = ({
           </div>
 
           {/* Authentic In-Game Quote */}
-          <div className="p-4 rounded-xs bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] text-[var(--ks-text-warm)] space-y-2">
+          <div className="p-4 rounded-xl bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] text-[var(--ks-text-warm)] space-y-2">
             <p className="font-body italic text-sm sm:text-base leading-relaxed text-[var(--ks-champagne)]">
               “{wonder.quote}”
             </p>
@@ -180,14 +180,14 @@ export const CompletionArtModal: React.FC<CompletionArtModalProps> = ({
 
           {/* Yields and In-Game Effects */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-4 rounded-xs bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] space-y-2">
+            <div className="p-4 rounded-xl bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] space-y-2">
               <h4 className="font-mono-eyebrow text-[9px] text-[var(--ks-text-muted)] font-semibold">
                 Strategic Empire Yields
               </h4>
               <YieldBadge yields={wonder.yields} game={wonder.game || 'civ5'} compact={false} />
             </div>
 
-            <div className="p-4 rounded-xs bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] space-y-2">
+            <div className="p-4 rounded-xl bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] space-y-2">
               <h4 className="font-mono-eyebrow text-[9px] text-[var(--ks-text-muted)] font-semibold">
                 {wonder.game === 'civ6' ? 'Civilization VI' : 'Civilization V'} In-Game Effects
               </h4>
@@ -209,7 +209,7 @@ export const CompletionArtModal: React.FC<CompletionArtModalProps> = ({
           </div>
 
           {/* Civilopedia Excerpt */}
-          <div className="p-4 rounded-xs bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] text-xs text-[var(--ks-text-warm)] leading-relaxed font-body space-y-2">
+          <div className="p-4 rounded-xl bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] text-xs text-[var(--ks-text-warm)] leading-relaxed font-body space-y-2">
             <div className="font-mono-eyebrow text-[9px] text-[var(--ks-text-muted)] font-semibold">
               Civilopedia Historical Lore
             </div>
@@ -225,14 +225,14 @@ export const CompletionArtModal: React.FC<CompletionArtModalProps> = ({
         {/* Modal Footer */}
         <div className="px-5 py-3 border-t border-[var(--ks-rule)] bg-[var(--ks-lacquer-deep)] flex items-center justify-between text-xs text-[var(--ks-text-muted)] font-medium">
           <div className="flex items-center gap-1 font-mono text-[10px]">
-            <kbd className="px-1.5 py-0.5 rounded-xs bg-[var(--ks-graphite)] border border-[var(--ks-rule)] text-[var(--ks-champagne)]">←</kbd>
-            <kbd className="px-1.5 py-0.5 rounded-xs bg-[var(--ks-graphite)] border border-[var(--ks-rule)] text-[var(--ks-champagne)]">→</kbd>
+            <kbd className="px-1.5 py-0.5 rounded-md bg-[var(--ks-graphite)] border border-[var(--ks-rule)] text-[var(--ks-champagne)]">←</kbd>
+            <kbd className="px-1.5 py-0.5 rounded-md bg-[var(--ks-graphite)] border border-[var(--ks-rule)] text-[var(--ks-champagne)]">→</kbd>
             <span className="ml-1 text-[var(--ks-text-faint)]">Navigate Wonders</span>
           </div>
 
           <button
             onClick={onClose}
-            className="px-3.5 py-1.5 rounded-xs bg-[var(--ks-graphite)] hover:bg-[var(--ks-graphite-2)] text-[var(--ks-champagne)] border border-[var(--ks-rule)] font-medium text-xs transition-colors"
+            className="px-3.5 py-1.5 rounded-lg bg-[var(--ks-graphite)] hover:bg-[var(--ks-graphite-2)] text-[var(--ks-champagne)] border border-[var(--ks-rule)] font-medium text-xs transition-colors"
           >
             Close
           </button>

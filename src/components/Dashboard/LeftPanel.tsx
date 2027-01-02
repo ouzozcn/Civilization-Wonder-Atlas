@@ -80,7 +80,7 @@ export const LeftPanel: React.FC<LeftPanelProps> = ({
           isOpen ? 'w-80 sm:w-88 translate-x-0 opacity-100' : 'w-0 -translate-x-full opacity-0 pointer-events-none'
         }`}
       >
-        <div className="relative w-full h-full bg-[var(--ks-raised-lacquer)] rounded-xs flex flex-col overflow-hidden shadow-2xl border border-[var(--ks-rule)]">
+        <div className="relative w-full h-full bg-[var(--ks-raised-lacquer)] rounded-2xl flex flex-col overflow-hidden shadow-2xl border border-[var(--ks-rule)]">
           {/* Panel Header */}
           <div className="px-4 py-3 border-b border-[var(--ks-rule)] bg-[var(--ks-lacquer-deep)] shrink-0">
             <div className="flex items-center justify-between">
@@ -99,7 +99,7 @@ export const LeftPanel: React.FC<LeftPanelProps> = ({
               </div>
               <button
                 onClick={onToggleOpen}
-                className="p-1 rounded-xs text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)] hover:bg-[var(--ks-graphite)] transition-colors"
+                className="p-1 rounded-lg text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)] hover:bg-[var(--ks-graphite)] transition-colors"
                 title="Collapse Catalog"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -107,10 +107,10 @@ export const LeftPanel: React.FC<LeftPanelProps> = ({
             </div>
 
             {/* Game Filter Switcher Inside Catalog: All 7 Civilization Games */}
-            <div className="mt-2.5 flex items-center gap-1 bg-[var(--ks-graphite)] p-1 rounded-xs border border-[var(--ks-rule)] text-xs overflow-x-auto no-scrollbar">
+            <div className="mt-2.5 flex items-center gap-1 bg-[var(--ks-graphite)] p-1 rounded-lg border border-[var(--ks-rule)] text-xs overflow-x-auto no-scrollbar">
               <button
                 onClick={() => onSelectGameFilter('all')}
-                className={`px-2 py-1 text-[11px] font-medium rounded-xs transition-all shrink-0 ${
+                className={`px-2 py-1 text-[11px] font-medium rounded-md transition-all shrink-0 ${
                   gameFilter === 'all'
                     ? 'bg-[var(--ks-graphite-pill)] text-[var(--ks-champagne)] shadow-xs font-semibold'
                     : 'text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)]'
@@ -126,7 +126,7 @@ export const LeftPanel: React.FC<LeftPanelProps> = ({
                   <button
                     key={g}
                     onClick={() => onSelectGameFilter(g)}
-                    className={`px-2 py-1 text-[11px] font-mono font-medium rounded-xs transition-all shrink-0 ${
+                    className={`px-2 py-1 text-[11px] font-mono font-medium rounded-md transition-all shrink-0 ${
                       isActive
                         ? 'bg-[var(--ks-graphite-pill)] text-[var(--ks-kinpaku)] shadow-xs font-bold'
                         : 'text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)] hover:bg-[var(--ks-graphite-2)]'
@@ -147,7 +147,7 @@ export const LeftPanel: React.FC<LeftPanelProps> = ({
                 value={searchQuery}
                 onChange={(e) => onSearchQueryChange(e.target.value)}
                 placeholder="Search catalog, civics, techs, era..."
-                className="w-full bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] rounded-xs pl-8 pr-7 py-1.5 text-xs text-[var(--ks-champagne)] placeholder-[var(--ks-text-faint)] focus:outline-none focus:border-[var(--ks-kinpaku)] transition-all font-body"
+                className="w-full bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] rounded-lg pl-8 pr-7 py-1.5 text-xs text-[var(--ks-champagne)] placeholder-[var(--ks-text-faint)] focus:outline-none focus:border-[var(--ks-kinpaku)] transition-all font-body"
               />
               {searchQuery && (
                 <button
@@ -160,10 +160,10 @@ export const LeftPanel: React.FC<LeftPanelProps> = ({
             </div>
 
             {/* Category Switcher */}
-            <div className="mt-2 grid grid-cols-3 gap-1 bg-[var(--ks-graphite)] p-0.5 rounded-xs border border-[var(--ks-rule)]">
+            <div className="mt-2 grid grid-cols-3 gap-1 bg-[var(--ks-graphite)] p-0.5 rounded-lg border border-[var(--ks-rule)]">
               <button
                 onClick={() => onSelectCategoryFilter('all')}
-                className={`py-1 text-xs font-medium rounded-xs transition-all whitespace-nowrap ${
+                className={`py-1 text-xs font-medium rounded-md transition-all whitespace-nowrap ${
                   categoryFilter === 'all'
                     ? 'bg-[var(--ks-graphite-pill)] text-[var(--ks-champagne)] shadow-xs'
                     : 'text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)]'
@@ -173,7 +173,7 @@ export const LeftPanel: React.FC<LeftPanelProps> = ({
               </button>
               <button
                 onClick={() => onSelectCategoryFilter('world_wonder')}
-                className={`py-1 text-xs font-medium rounded-xs transition-all whitespace-nowrap ${
+                className={`py-1 text-xs font-medium rounded-md transition-all whitespace-nowrap ${
                   categoryFilter === 'world_wonder'
                     ? 'bg-[var(--ks-graphite-pill)] text-[var(--ks-kinpaku)] shadow-xs font-semibold'
                     : 'text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)]'
@@ -183,7 +183,7 @@ export const LeftPanel: React.FC<LeftPanelProps> = ({
               </button>
               <button
                 onClick={() => onSelectCategoryFilter('natural_wonder')}
-                className={`py-1 text-xs font-medium rounded-xs transition-all whitespace-nowrap ${
+                className={`py-1 text-xs font-medium rounded-md transition-all whitespace-nowrap ${
                   categoryFilter === 'natural_wonder'
                     ? 'bg-[var(--ks-graphite-pill)] text-[var(--ks-patina)] shadow-xs font-semibold'
                     : 'text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)]'
@@ -223,7 +223,7 @@ export const LeftPanel: React.FC<LeftPanelProps> = ({
                   <select
                     value={eraFilter}
                     onChange={(e) => onEraFilterChange(e.target.value)}
-                    className="w-full bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] rounded-xs px-2.5 py-1.5 text-xs text-[var(--ks-champagne)] focus:outline-none focus:border-[var(--ks-kinpaku)]"
+                    className="w-full bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--ks-champagne)] focus:outline-none focus:border-[var(--ks-kinpaku)]"
                   >
                     <option value="all">All Eras (Ancient to Information)</option>
                     {eras.map((era) => (
@@ -241,7 +241,7 @@ export const LeftPanel: React.FC<LeftPanelProps> = ({
                   <select
                     value={yieldFilter}
                     onChange={(e) => onYieldFilterChange(e.target.value)}
-                    className="w-full bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] rounded-xs px-2.5 py-1.5 text-xs text-[var(--ks-champagne)] focus:outline-none focus:border-[var(--ks-kinpaku)]"
+                    className="w-full bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--ks-champagne)] focus:outline-none focus:border-[var(--ks-kinpaku)]"
                   >
                     <option value="all">All Strategic Yields</option>
                     <option value="science">Science</option>
@@ -281,7 +281,7 @@ export const LeftPanel: React.FC<LeftPanelProps> = ({
                   <div
                     key={wonder.id}
                     onClick={() => onSelectWonder(wonder)}
-                    className={`p-2.5 rounded-xs border cursor-pointer transition-all duration-150 ${
+                    className={`p-2.5 rounded-xl border cursor-pointer transition-all duration-150 ${
                       isSelected
                         ? isWorld
                           ? 'bg-[var(--ks-graphite)] border-[var(--ks-rule-strong)] shadow-sm'
