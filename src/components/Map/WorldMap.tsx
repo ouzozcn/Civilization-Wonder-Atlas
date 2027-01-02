@@ -215,7 +215,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
               : 'z-20 border-2 border-[var(--ks-patina)] group-hover:border-[var(--ks-patina-pale)]'
           }">
             ${iconImgHtml}
-            <span class="wonder-marker-badge absolute -bottom-1 -right-1 px-1 py-0.2 text-[8px] font-mono font-bold rounded-xs ${
+            <span class="wonder-marker-badge absolute -bottom-1 -right-1 px-1 py-0.2 text-[8px] font-mono font-bold rounded-full ${
               isWorld
                 ? 'bg-[var(--ks-kinpaku)] text-[var(--ks-dark-ink)]'
                 : 'bg-[var(--ks-patina)] text-[var(--ks-dark-ink)]'
@@ -260,7 +260,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
           ${yieldItems.slice(0, 4).map((y) => {
             const icon = getYieldIconUrl(y.key, isCiv6 ? 'civ6' : 'civ5');
             return `
-              <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-xs bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] text-[9px] font-mono tabular-nums text-[var(--ks-champagne)]">
+              <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] text-[9px] font-mono tabular-nums text-[var(--ks-champagne)]">
                 ${icon ? `<img src="${icon}" referrerpolicy="no-referrer" class="w-3 h-3 object-contain shrink-0 rounded-full" alt="" />` : ''}
                 <span>+${y.val}</span>
               </span>
@@ -377,20 +377,20 @@ export const WorldMap: React.FC<WorldMapProps> = ({
 
       {/* Floating Neo Kinpaku Zoom Controls */}
       <div
-        className={`absolute bottom-6 z-20 transition-all duration-300 flex flex-col gap-1 bg-[var(--ks-raised-lacquer)] p-1 rounded-xs shadow-2xl border border-[var(--ks-rule)] ${
+        className={`absolute bottom-6 z-20 transition-all duration-300 flex flex-col gap-1 bg-[var(--ks-raised-lacquer)] p-1 rounded-xl shadow-2xl border border-[var(--ks-rule)] ${
           isLeftPanelOpen ? 'left-[340px] sm:left-[380px]' : 'left-6'
         }`}
       >
         <button
           onClick={handleZoomIn}
-          className="w-8 h-8 rounded-xs flex items-center justify-center text-[var(--ks-text-warm)] hover:text-[var(--ks-kinpaku)] hover:bg-[var(--ks-graphite)] transition-colors"
+          className="w-8 h-8 rounded-lg flex items-center justify-center text-[var(--ks-text-warm)] hover:text-[var(--ks-kinpaku)] hover:bg-[var(--ks-graphite)] transition-colors"
           title="Zoom in"
         >
           <Plus className="w-4 h-4" />
         </button>
         <button
           onClick={handleZoomOut}
-          className="w-8 h-8 rounded-xs flex items-center justify-center text-[var(--ks-text-warm)] hover:text-[var(--ks-kinpaku)] hover:bg-[var(--ks-graphite)] transition-colors"
+          className="w-8 h-8 rounded-lg flex items-center justify-center text-[var(--ks-text-warm)] hover:text-[var(--ks-kinpaku)] hover:bg-[var(--ks-graphite)] transition-colors"
           title="Zoom out"
         >
           <Minus className="w-4 h-4" />
@@ -398,7 +398,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
         <div className="h-px w-6 bg-[var(--ks-rule)] mx-auto my-0.5" />
         <button
           onClick={handleResetWorldView}
-          className="w-8 h-8 rounded-xs flex items-center justify-center text-[var(--ks-text-warm)] hover:text-[var(--ks-kinpaku)] hover:bg-[var(--ks-graphite)] transition-colors"
+          className="w-8 h-8 rounded-lg flex items-center justify-center text-[var(--ks-text-warm)] hover:text-[var(--ks-kinpaku)] hover:bg-[var(--ks-graphite)] transition-colors"
           title="Reset to whole world view"
         >
           <Maximize2 className="w-3.5 h-3.5" />

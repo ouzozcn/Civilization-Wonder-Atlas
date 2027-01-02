@@ -282,7 +282,7 @@ export const Civ6FogOverlay: React.FC<Civ6FogOverlayProps> = ({ theme }) => {
         style={{ color: inkColor }}
       >
         <div
-          className="px-3.5 py-1.5 rounded-xs border flex flex-col items-center shadow-md"
+          className="px-3.5 py-1.5 rounded-lg border flex flex-col items-center shadow-md"
           style={{
             borderColor: strongInk,
             backgroundColor: isDark ? 'rgba(28, 20, 14, 0.88)' : 'rgba(235, 222, 198, 0.88)',

@@ -24,13 +24,13 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose }) => {
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-2xl max-h-[90vh] bg-[var(--ks-raised-lacquer)] rounded-xs shadow-2xl border border-[var(--ks-rule-strong)] flex flex-col overflow-hidden animate-in zoom-in-95 duration-200"
+        className="relative w-full max-w-2xl max-h-[90vh] bg-[var(--ks-raised-lacquer)] rounded-2xl shadow-2xl border border-[var(--ks-rule-strong)] flex flex-col overflow-hidden animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-[var(--ks-rule)] bg-[var(--ks-lacquer-deep)]">
           <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-xs bg-[var(--ks-graphite)] border border-[var(--ks-rule-strong)] flex items-center justify-center text-[var(--ks-kinpaku)]">
+            <div className="w-7 h-7 rounded-lg bg-[var(--ks-graphite)] border border-[var(--ks-rule-strong)] flex items-center justify-center text-[var(--ks-kinpaku)]">
               <Scale className="w-4 h-4" />
             </div>
             <div>
@@ -45,7 +45,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose }) => {
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded-xs text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)] hover:bg-[var(--ks-graphite)] transition-colors"
+            className="p-1.5 rounded-lg text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)] hover:bg-[var(--ks-graphite)] transition-colors"
             title="Close (Esc)"
           >
             <X className="w-4 h-4" />
@@ -55,7 +55,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose }) => {
         {/* Content Body */}
         <div className="flex-1 overflow-y-auto clean-scrollbar p-5 space-y-4 text-xs sm:text-sm text-[var(--ks-text-warm)] font-body leading-relaxed">
           {/* Section 1: Trademark & Publisher Attribution */}
-          <div className="p-3.5 rounded-xs bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] space-y-2">
+          <div className="p-3.5 rounded-xl bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] space-y-2">
             <div className="flex items-center gap-2 text-[var(--ks-kinpaku)] font-medium text-xs font-mono tracking-wider uppercase">
               <ShieldCheck className="w-4 h-4" />
               <span>Trademark & Publisher Notice</span>
@@ -75,7 +75,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose }) => {
           </div>
 
           {/* Section 2: Fandom Civilization Community Wiki Attribution */}
-          <div className="p-3.5 rounded-xs bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] space-y-2">
+          <div className="p-3.5 rounded-xl bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] space-y-2">
             <div className="flex items-center gap-2 text-[var(--ks-patina)] font-medium text-xs font-mono tracking-wider uppercase">
               <BookOpen className="w-4 h-4" />
               <span>Community Wiki & Content Attribution</span>
@@ -109,7 +109,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose }) => {
           </div>
 
           {/* Section 3: Cartography & Geography */}
-          <div className="p-3.5 rounded-xs bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] space-y-2">
+          <div className="p-3.5 rounded-xl bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] space-y-2">
             <div className="flex items-center gap-2 text-[var(--ks-champagne)] font-medium text-xs font-mono tracking-wider uppercase">
               <Globe className="w-4 h-4" />
               <span>Cartography & Geographic Data</span>
@@ -150,7 +150,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose }) => {
           </span>
           <button
             onClick={onClose}
-            className="px-4 py-1.5 rounded-xs bg-[var(--ks-graphite)] hover:bg-[var(--ks-graphite-2)] text-[var(--ks-champagne)] border border-[var(--ks-rule)] text-xs font-medium transition-colors"
+            className="px-4 py-1.5 rounded-lg bg-[var(--ks-graphite)] hover:bg-[var(--ks-graphite-2)] text-[var(--ks-champagne)] border border-[var(--ks-rule)] text-xs font-medium transition-colors"
           >
             Close
           </button>

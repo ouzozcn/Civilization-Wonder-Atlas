@@ -78,7 +78,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
 
   return (
     <aside className="fixed right-3 sm:right-5 top-16 bottom-4 z-30 w-84 sm:w-92 md:w-[420px] max-w-[calc(100vw-24px)] pointer-events-auto flex flex-col animate-in fade-in slide-in-from-right-4 duration-200">
-      <div className="w-full h-full bg-[var(--ks-raised-lacquer)] rounded-xs flex flex-col overflow-hidden shadow-2xl border border-[var(--ks-rule)]">
+      <div className="w-full h-full bg-[var(--ks-raised-lacquer)] rounded-2xl flex flex-col overflow-hidden shadow-2xl border border-[var(--ks-rule)]">
         {/* Compact Single-Line Utility Header */}
         <div className="px-4 py-2 border-b border-[var(--ks-rule)] bg-[var(--ks-lacquer-deep)] flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-1.5 min-w-0 whitespace-nowrap overflow-hidden">
@@ -116,21 +116,21 @@ export const RightPanel: React.FC<RightPanelProps> = ({
           <div className="flex items-center gap-0.5 shrink-0">
             <button
               onClick={onPrev}
-              className="p-1 rounded-xs text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)] hover:bg-[var(--ks-graphite)] transition-colors"
+              className="p-1 rounded-lg text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)] hover:bg-[var(--ks-graphite)] transition-colors"
               title="Previous Wonder"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               onClick={onNext}
-              className="p-1 rounded-xs text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)] hover:bg-[var(--ks-graphite)] transition-colors"
+              className="p-1 rounded-lg text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)] hover:bg-[var(--ks-graphite)] transition-colors"
               title="Next Wonder"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
             <button
               onClick={onClose}
-              className="p-1 rounded-xs text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)] hover:bg-[var(--ks-graphite)] transition-colors ml-0.5"
+              className="p-1 rounded-lg text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)] hover:bg-[var(--ks-graphite)] transition-colors ml-0.5"
               title="Close Panel"
             >
               <X className="w-4 h-4" />
@@ -175,7 +175,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
 
               {counterparts.hasMultiple && (
                 <div className="mt-2 flex items-center flex-wrap">
-                  <div className="inline-flex items-center gap-0.5 bg-[var(--ks-graphite)] p-0.5 rounded-xs border border-[var(--ks-rule)] overflow-x-auto no-scrollbar">
+                  <div className="inline-flex items-center gap-0.5 bg-[var(--ks-graphite)] p-0.5 rounded-lg border border-[var(--ks-rule)] overflow-x-auto no-scrollbar">
                     {counterparts.editions.map((editionWonder) => {
                       const eGame = (editionWonder.game || 'civ5') as CivSeriesGame;
                       const isCurrent = eGame === (wonder.game || 'civ5');
@@ -190,7 +190,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
                               onSelectWonder(editionWonder);
                             }
                           }}
-                          className={`px-2 py-0.5 rounded-xs font-mono text-[10px] font-semibold tracking-wider transition-all cursor-pointer whitespace-nowrap ${
+                          className={`px-2 py-0.5 rounded-md font-mono text-[10px] font-semibold tracking-wider transition-all cursor-pointer whitespace-nowrap ${
                             isCurrent
                               ? 'bg-[var(--ks-raised-lacquer)] text-[var(--ks-champagne)] shadow-xs border border-[var(--ks-rule-strong)]'
                               : 'text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)] hover:bg-[var(--ks-graphite-2)] border border-transparent'
@@ -208,7 +208,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
           </div>
 
           {/* Clean Segmented Tab Switcher */}
-          <div className="mt-3.5 grid grid-cols-2 gap-1 bg-[var(--ks-graphite)] p-0.5 rounded-xs border border-[var(--ks-rule)]">
+          <div className="mt-3.5 grid grid-cols-2 gap-1 bg-[var(--ks-graphite)] p-0.5 rounded-lg border border-[var(--ks-rule)]">
             <button
               onClick={() => {
                 if (activeTab !== 'gameplay') {
@@ -216,7 +216,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
                   civAudio.playSwitchSound();
                 }
               }}
-              className={`py-1.5 text-xs font-medium rounded-xs transition-all flex items-center justify-center gap-1.5 ${
+              className={`py-1.5 text-xs font-medium rounded-md transition-all flex items-center justify-center gap-1.5 ${
                 activeTab === 'gameplay'
                   ? 'bg-[var(--ks-graphite-pill)] text-[var(--ks-champagne)] shadow-xs'
                   : 'text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)]'
@@ -232,7 +232,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
                   civAudio.playSwitchSound();
                 }
               }}
-              className={`py-1.5 text-xs font-medium rounded-xs transition-all flex items-center justify-center gap-1.5 ${
+              className={`py-1.5 text-xs font-medium rounded-md transition-all flex items-center justify-center gap-1.5 ${
                 activeTab === 'history'
                   ? 'bg-[var(--ks-graphite-pill)] text-[var(--ks-champagne)] shadow-xs'
                   : 'text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)]'
@@ -276,7 +276,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
 
                 <div
                   onClick={onOpenCompletionArt}
-                  className="relative rounded-xs overflow-hidden border border-[var(--ks-rule)] bg-[var(--ks-lacquer-deep)] aspect-[16/10] group cursor-pointer"
+                  className="relative rounded-xl overflow-hidden border border-[var(--ks-rule)] bg-[var(--ks-lacquer-deep)] aspect-[16/10] group cursor-pointer"
                   title="Click to view full completion artwork"
                 >
                   {artworkSrc ? (
@@ -313,14 +313,14 @@ export const RightPanel: React.FC<RightPanelProps> = ({
 
                   {/* Hover expansion prompt */}
                   <div className="absolute inset-0 bg-[var(--ks-lacquer-deep)]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <span className="px-3 py-1.5 rounded-xs bg-[var(--ks-raised-lacquer)] text-[var(--ks-champagne)] border border-[var(--ks-rule-strong)] text-xs font-medium flex items-center gap-1.5 transform scale-95 group-hover:scale-100 transition-transform">
+                    <span className="px-3 py-1.5 rounded-lg bg-[var(--ks-raised-lacquer)] text-[var(--ks-champagne)] border border-[var(--ks-rule-strong)] text-xs font-medium flex items-center gap-1.5 transform scale-95 group-hover:scale-100 transition-transform">
                       <Maximize2 className="w-3.5 h-3.5 text-[var(--ks-kinpaku)]" />
                       <span>View Artwork</span>
                     </span>
                   </div>
 
                   <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-[11px] text-[var(--ks-champagne)] pointer-events-none">
-                    <span className="font-mono text-[10px] bg-[var(--ks-lacquer-deep)]/85 px-2 py-0.5 rounded-xs border border-[var(--ks-rule)]">
+                    <span className="font-mono text-[10px] bg-[var(--ks-lacquer-deep)]/85 px-2 py-0.5 rounded-md border border-[var(--ks-rule)]">
                       {wonder.yearApprox}
                     </span>
                     <button
@@ -329,7 +329,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
                         e.stopPropagation();
                         handleCopyCoords();
                       }}
-                      className="pointer-events-auto flex items-center gap-1 text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)] bg-[var(--ks-lacquer-deep)]/85 px-2 py-0.5 rounded-xs border border-[var(--ks-rule)] transition-colors text-[10px]"
+                      className="pointer-events-auto flex items-center gap-1 text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)] bg-[var(--ks-lacquer-deep)]/85 px-2 py-0.5 rounded-md border border-[var(--ks-rule)] transition-colors text-[10px]"
                     >
                       {copiedCoords ? <Check className="w-3 h-3 text-[var(--ks-patina)]" /> : <Copy className="w-3 h-3" />}
                       <span className="font-mono">
@@ -359,14 +359,14 @@ export const RightPanel: React.FC<RightPanelProps> = ({
                   {wonder.bonuses.map((bonus, idx) => (
                     <div
                       key={idx}
-                      className="p-2.5 rounded-xs bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] text-xs text-[var(--ks-text-warm)] leading-relaxed flex items-start gap-2"
+                      className="p-2.5 rounded-xl bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] text-xs text-[var(--ks-text-warm)] leading-relaxed flex items-start gap-2"
                     >
                       <span className="text-[var(--ks-kinpaku)] text-sm leading-none mt-0.5">•</span>
                       <span>{bonus}</span>
                     </div>
                   ))}
                   {wonder.discoveryBonus && (
-                    <div className="p-2.5 rounded-xs bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule-patina)] text-xs text-[var(--ks-patina)] leading-relaxed flex items-start gap-2">
+                    <div className="p-2.5 rounded-xl bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule-patina)] text-xs text-[var(--ks-patina)] leading-relaxed flex items-start gap-2">
                       <span className="text-[var(--ks-patina)] text-sm leading-none mt-0.5">★</span>
                       <div>
                         <span className="font-semibold text-[var(--ks-patina)]">Discovery Reward: </span>
@@ -378,7 +378,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
               </div>
 
               {/* Quote Card */}
-              <div className="p-3.5 rounded-xs bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] space-y-2">
+              <div className="p-3.5 rounded-xl bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] space-y-2">
                 <p className="font-body italic text-xs sm:text-sm text-[var(--ks-text-warm)] leading-relaxed">
                   “{wonder.quote}”
                 </p>
@@ -396,7 +396,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
                 wonder.productionCost ||
                 wonder.placementRequirement ||
                 wonder.terrainRequirement) && (
-                <div className="p-3 rounded-xs bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] grid grid-cols-2 gap-2 text-xs">
+                <div className="p-3 rounded-xl bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] grid grid-cols-2 gap-2 text-xs">
                   {wonder.techRequirement && (
                     <div>
                       <span className="font-mono-eyebrow text-[9px] text-[var(--ks-text-muted)] flex items-center gap-1.5">
@@ -477,7 +477,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
           ) : (
             /* Historical Tab */
             <div className="space-y-4">
-              <div className="p-4 rounded-xs bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] text-xs text-[var(--ks-text-warm)] leading-relaxed space-y-3 font-body">
+              <div className="p-4 rounded-xl bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] text-xs text-[var(--ks-text-warm)] leading-relaxed space-y-3 font-body">
                 <div className="font-mono-eyebrow text-[9px] text-[var(--ks-kinpaku)] font-semibold flex items-center gap-1">
                   <span>Civilopedia Historical Archive</span>
                 </div>
@@ -493,7 +493,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
               </div>
 
               {/* Geographic Coordinates & Location Details */}
-              <div className="p-3.5 rounded-xs bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] space-y-2 text-xs">
+              <div className="p-3.5 rounded-xl bg-[var(--ks-lacquer-deep)] border border-[var(--ks-rule)] space-y-2 text-xs">
                 <div className="font-mono-eyebrow text-[9px] text-[var(--ks-text-muted)]">Geographic Location</div>
                 <div className="grid grid-cols-2 gap-2 text-[11px]">
                   <div>
@@ -520,7 +520,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
         <div className="p-3 border-t border-[var(--ks-rule)] bg-[var(--ks-lacquer-deep)] flex items-center justify-between shrink-0">
           <button
             onClick={onPrev}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-xs bg-[var(--ks-graphite)] hover:bg-[var(--ks-graphite-2)] text-xs text-[var(--ks-champagne)] font-medium transition-colors border border-[var(--ks-rule)]"
+            className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[var(--ks-graphite)] hover:bg-[var(--ks-graphite-2)] text-xs text-[var(--ks-champagne)] font-medium transition-colors border border-[var(--ks-rule)]"
           >
             <ChevronLeft className="w-3.5 h-3.5" />
             <span>Prev</span>
@@ -529,7 +529,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
             href={`https://www.google.com/search?q=${encodeURIComponent(wonder.name)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xs bg-transparent hover:bg-[var(--ks-graphite)] text-[var(--ks-kinpaku)] border border-[var(--ks-rule-strong)] text-xs font-medium transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-transparent hover:bg-[var(--ks-graphite)] text-[var(--ks-kinpaku)] border border-[var(--ks-rule-strong)] text-xs font-medium transition-colors cursor-pointer"
             title={`Search "${wonder.name}" on Google`}
           >
             <Search className="w-3.5 h-3.5" />
@@ -537,7 +537,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
           </a>
           <button
             onClick={onNext}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-xs bg-[var(--ks-graphite)] hover:bg-[var(--ks-graphite-2)] text-xs text-[var(--ks-champagne)] font-medium transition-colors border border-[var(--ks-rule)]"
+            className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[var(--ks-graphite)] hover:bg-[var(--ks-graphite-2)] text-xs text-[var(--ks-champagne)] font-medium transition-colors border border-[var(--ks-rule)]"
           >
             <span>Next</span>
             <ChevronRight className="w-3.5 h-3.5" />

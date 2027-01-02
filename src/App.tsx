@@ -548,11 +548,11 @@ export default function App() {
       />
 
       {/* 7. Neo Kinpaku Minimal Footer Bar with Map Layer, Interactive Marker Toggles & Theme Switcher */}
-      <footer className="fixed bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-40 pointer-events-auto w-max max-w-[calc(100vw-24px)] whitespace-nowrap flex items-center gap-1.5 sm:gap-2 bg-[var(--ks-raised-lacquer)]/95 backdrop-blur-md px-2.5 sm:px-3 py-1.5 rounded-xs border border-[var(--ks-rule)] text-[11px] text-[var(--ks-text-muted)] shadow-2xl transition-colors overflow-x-auto sm:overflow-visible no-scrollbar">
+      <footer className="fixed bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-40 pointer-events-auto w-max max-w-[calc(100vw-24px)] whitespace-nowrap flex items-center gap-1.5 sm:gap-2 bg-[var(--ks-raised-lacquer)]/95 backdrop-blur-md px-2.5 sm:px-3 py-1.5 rounded-2xl border border-[var(--ks-rule)] text-[11px] text-[var(--ks-text-muted)] shadow-2xl transition-colors overflow-x-auto sm:overflow-visible no-scrollbar">
         {/* Interactive Theme Switcher Button (Text: Light / Dark) */}
         <button
           onClick={handleToggleTheme}
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded-xs bg-[var(--ks-graphite)] hover:bg-[var(--ks-graphite-2)] text-[var(--ks-champagne)] border border-[var(--ks-rule)] transition-all cursor-pointer font-medium shadow-xs shrink-0"
+          className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--ks-graphite)] hover:bg-[var(--ks-graphite-2)] text-[var(--ks-champagne)] border border-[var(--ks-rule)] transition-all cursor-pointer font-medium shadow-xs shrink-0"
           title={theme === 'dark' ? 'Switch to Light (T)' : 'Switch to Dark (T)'}
           aria-label="Toggle Theme"
         >
@@ -573,7 +573,7 @@ export default function App() {
         <div className="relative shrink-0" ref={footerStyleRef}>
           <button
             onClick={() => setIsFooterStyleOpen(!isFooterStyleOpen)}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-xs bg-[var(--ks-graphite)] hover:bg-[var(--ks-graphite-2)] text-[var(--ks-champagne)] border border-[var(--ks-rule)] transition-all cursor-pointer font-medium shadow-xs"
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--ks-graphite)] hover:bg-[var(--ks-graphite-2)] text-[var(--ks-champagne)] border border-[var(--ks-rule)] transition-all cursor-pointer font-medium shadow-xs"
             title="Choose cartographic map style"
           >
             <Layers className="w-3.5 h-3.5 text-[var(--ks-kinpaku)]" />
@@ -588,7 +588,7 @@ export default function App() {
           </button>
 
           {isFooterStyleOpen && (
-            <div className="absolute bottom-full mb-2.5 left-0 w-60 rounded-xs bg-[var(--ks-raised-lacquer)] border border-[var(--ks-rule-strong)] shadow-[0_16px_40px_rgba(0,0,0,0.6)] p-1 z-50 animate-in fade-in zoom-in-95 duration-100">
+            <div className="absolute bottom-full mb-2.5 left-0 w-60 rounded-xl bg-[var(--ks-raised-lacquer)] border border-[var(--ks-rule-strong)] shadow-[0_16px_40px_rgba(0,0,0,0.6)] p-1.5 z-50 animate-in fade-in zoom-in-95 duration-100">
               <div className="px-2.5 py-1 text-[9px] font-mono-eyebrow text-[var(--ks-text-muted)] border-b border-[var(--ks-rule)]">
                 Cartographic Layer
               </div>
@@ -599,7 +599,7 @@ export default function App() {
                     setMapStyle(style);
                     setIsFooterStyleOpen(false);
                   }}
-                  className={`w-full text-left px-2.5 py-1.5 rounded-xs text-xs transition-colors flex items-center justify-between ${
+                  className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition-colors flex items-center justify-between ${
                     mapStyle === style
                       ? 'bg-[var(--ks-graphite)] text-[var(--ks-kinpaku)] font-medium border-l-2 border-[var(--ks-kinpaku)]'
                       : 'text-[var(--ks-text-warm)] hover:bg-[var(--ks-graphite)] hover:text-[var(--ks-champagne)]'
@@ -626,7 +626,7 @@ export default function App() {
             role="switch"
             aria-checked={showWorldWonders}
             onClick={handleToggleWorldWonders}
-            className={`flex items-center gap-1.5 px-2 py-0.5 rounded-xs transition-all cursor-pointer font-medium border select-none ${
+            className={`flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg transition-all cursor-pointer font-medium border select-none ${
               showWorldWonders
                 ? 'bg-[var(--ks-graphite)] hover:bg-[var(--ks-graphite-2)] text-[var(--ks-champagne)] border-[var(--ks-kinpaku)]/40 shadow-xs'
                 : 'bg-transparent hover:bg-[var(--ks-graphite)]/50 text-[var(--ks-text-muted)] border-dashed border-[var(--ks-rule)] opacity-60 hover:opacity-100'
@@ -639,7 +639,7 @@ export default function App() {
             aria-label={showWorldWonders ? 'Hide World Wonder markers' : 'Show World Wonder markers'}
           >
             <span
-              className={`w-2.5 h-2.5 rounded-xs transition-all shrink-0 ${
+              className={`w-2.5 h-2.5 rounded-full transition-all shrink-0 ${
                 showWorldWonders
                   ? 'bg-[var(--ks-kinpaku)] shadow-[0_0_8px_rgba(245,190,44,0.45)] scale-100'
                   : 'bg-transparent border border-[var(--ks-rule-strong)] scale-90'
@@ -666,7 +666,7 @@ export default function App() {
             role="switch"
             aria-checked={showNaturalWonders}
             onClick={handleToggleNaturalWonders}
-            className={`flex items-center gap-1.5 px-2 py-0.5 rounded-xs transition-all cursor-pointer font-medium border select-none ${
+            className={`flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg transition-all cursor-pointer font-medium border select-none ${
               showNaturalWonders
                 ? 'bg-[var(--ks-graphite)] hover:bg-[var(--ks-graphite-2)] text-[var(--ks-champagne)] border-[var(--ks-patina)]/40 shadow-xs'
                 : 'bg-transparent hover:bg-[var(--ks-graphite)]/50 text-[var(--ks-text-muted)] border-dashed border-[var(--ks-rule)] opacity-60 hover:opacity-100'
@@ -679,7 +679,7 @@ export default function App() {
             aria-label={showNaturalWonders ? 'Hide Natural Wonder markers' : 'Show Natural Wonder markers'}
           >
             <span
-              className={`w-2.5 h-2.5 rounded-xs transition-all shrink-0 ${
+              className={`w-2.5 h-2.5 rounded-full transition-all shrink-0 ${
                 showNaturalWonders
                   ? 'bg-[var(--ks-patina)] shadow-[0_0_8px_rgba(70,210,188,0.45)] scale-100'
                   : 'bg-transparent border border-[var(--ks-rule-patina)] scale-90'
@@ -704,7 +704,7 @@ export default function App() {
         {/* Legal & Sources Button */}
         <button
           onClick={() => setIsLegalOpen(true)}
-          className="flex items-center gap-1 px-2 py-0.5 rounded-xs text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)] hover:bg-[var(--ks-graphite)] transition-colors text-[10px] font-mono tracking-wider cursor-pointer shrink-0"
+          className="flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[var(--ks-text-muted)] hover:text-[var(--ks-champagne)] hover:bg-[var(--ks-graphite)] transition-colors text-[10px] font-mono tracking-wider cursor-pointer shrink-0"
           title="View Legal Disclosures, Fandom CC-BY-SA, and Trademarks"
         >
           <Scale className="w-3 h-3 text-[var(--ks-kinpaku)]" />
@@ -717,31 +717,31 @@ export default function App() {
         {/* Quick Keyboard Reference */}
         <div className="text-[var(--ks-text-muted)] font-mono text-[10px] hidden lg:flex items-center gap-2 shrink-0">
           <span className="hidden xl:inline">
-            <kbd className="px-1 py-0.5 rounded-xs bg-[var(--ks-graphite)] text-[var(--ks-champagne)] border border-[var(--ks-rule)]">
+            <kbd className="px-1 py-0.5 rounded-md bg-[var(--ks-graphite)] text-[var(--ks-champagne)] border border-[var(--ks-rule)]">
               1/2
             </kbd>{' '}
             Toggles
           </span>
           <span>
-            <kbd className="px-1 py-0.5 rounded-xs bg-[var(--ks-graphite)] text-[var(--ks-champagne)] border border-[var(--ks-rule)]">
+            <kbd className="px-1 py-0.5 rounded-md bg-[var(--ks-graphite)] text-[var(--ks-champagne)] border border-[var(--ks-rule)]">
               G
             </kbd>{' '}
             Filter
           </span>
           <span>
-            <kbd className="px-1 py-0.5 rounded-xs bg-[var(--ks-graphite)] text-[var(--ks-champagne)] border border-[var(--ks-rule)]">
+            <kbd className="px-1 py-0.5 rounded-md bg-[var(--ks-graphite)] text-[var(--ks-champagne)] border border-[var(--ks-rule)]">
               T
             </kbd>{' '}
             Theme
           </span>
           <span>
-            <kbd className="px-1 py-0.5 rounded-xs bg-[var(--ks-graphite)] text-[var(--ks-champagne)] border border-[var(--ks-rule)]">
+            <kbd className="px-1 py-0.5 rounded-md bg-[var(--ks-graphite)] text-[var(--ks-champagne)] border border-[var(--ks-rule)]">
               Space
             </kbd>{' '}
             Random
           </span>
           <span>
-            <kbd className="px-1 py-0.5 rounded-xs bg-[var(--ks-graphite)] text-[var(--ks-champagne)] border border-[var(--ks-rule)]">
+            <kbd className="px-1 py-0.5 rounded-md bg-[var(--ks-graphite)] text-[var(--ks-champagne)] border border-[var(--ks-rule)]">
               Z
             </kbd>{' '}
             Zen
